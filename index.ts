@@ -1,13 +1,9 @@
 export function* datesBetween(startDate = new Date(), endDate = startDate) {
-	const current = incrementDate(cloneDate(startDate), -1);
-	while (current < endDate) {
-		yield cloneDate(incrementDate(current));
+	const current = cloneDate(startDate);
+	while (current <= endDate) {
+		yield cloneDate(current);
+		current.setDate(current.getDate() + 1);
 	}
-}
-
-function incrementDate(date: Date, amount = 1) {
-	date.setDate(date.getDate() + amount);
-	return date;
 }
 
 function cloneDate(date: Date) {

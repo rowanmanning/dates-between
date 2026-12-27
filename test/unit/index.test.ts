@@ -36,6 +36,13 @@ describe('dates-between', () => {
 			assert.strictEqual(dates[4].toISOString(), '2016-04-03T00:00:00.000Z');
 		});
 
+		it('stops before the next date would exceed the end time', () => {
+			startDate = new Date(2024, 0, 1, 10);
+			endDate = new Date(2024, 0, 3, 9);
+			const dates = Array.from(datesBetween(startDate, endDate));
+			assert.deepStrictEqual(dates, [new Date(2024, 0, 1, 10), new Date(2024, 0, 2, 10)]);
+		});
+
 		it('does not modify the passed in Date objects', () => {
 			assert.strictEqual(startDate.toISOString(), '2016-03-30T00:00:00.000Z');
 			assert.strictEqual(endDate.toISOString(), '2016-04-03T00:00:00.000Z');
@@ -57,6 +64,12 @@ describe('dates-between', () => {
 			it('generates an empty array', () => {
 				const dates = Array.from(returnValue);
 				assert.strictEqual(dates.length, 0);
+			});
+
+			it('generates an empty array even when the dates are less than a day apart', () => {
+				startDate = new Date(2024, 0, 2);
+				endDate = new Date(2024, 0, 1, 12);
+				assert.deepStrictEqual(Array.from(datesBetween(startDate, endDate)), []);
 			});
 		});
 
